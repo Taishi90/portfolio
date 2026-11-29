@@ -100,6 +100,16 @@ export const PROFILE = {
       link: SUGA_STUDIO,
       image: icon('overleague'),
     },
+    // Personal project (made on my own, published under my developer account): shown with a "Personal project" badge
+    {
+      id: 'munchling',
+      name: 'Munchling',
+      desc: 'Cook magical dishes for your cute pet and watch it change with every bite!',
+      tags: ['Simulation', 'Virtual Pet'],
+      personal: true,
+      link: play('com.taishi.munchling'),
+      image: icon('munchling'),
+    },
   ],
   contact: [
     { label: 'Email', value: 'linhnc2312@gmail.com', href: 'mailto:linhnc2312@gmail.com' },
@@ -154,7 +164,7 @@ export const SECTIONS = [
             <div>
               <h3>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</h3>
               <p>${esc(p.desc)}</p>
-              <ul class="chips">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+              <ul class="chips">${p.personal ? '<li class="personal">Personal project</li>' : ''}${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
             </div>
           </article>`,
         )

@@ -565,6 +565,30 @@ html:has(body.classic-mode), body.classic-mode {
   font: 700 var(--fs-s) / 1.4 var(--font-display);
 }
 #classic .island { position: relative; }
+/* "Personal project": a gold pill, top-left of the island (the genre badge is top-right) */
+#classic .isl-personal {
+  position: absolute;
+  top: -14px;
+  left: 10%;
+  z-index: 3;
+  padding: 2px 12px;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 var(--fs-s) / 1.4 var(--font-display);
+}
+#classic .personal-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 10px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 var(--fs-s) / 1.4 var(--font-display);
+  vertical-align: middle;
+}
 
 /* list view: compact horizontal clay cards for a quick scan */
 #classic .proj-list { display: grid; gap: 16px; margin: 0; padding: 0 0 6px; list-style: none; }
@@ -1043,6 +1067,7 @@ body.classic-mode #project-modal :is(.pm-close, .pm-step):hover { background: va
 body.classic-mode #project-modal :is(a, button):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 body.classic-mode #project-modal .pm-icon { border: 2px solid var(--line); box-shadow: none; }
 body.classic-mode #project-modal .chips li { border: 2px solid var(--line); background: var(--sky); color: var(--text); font-size: 14px; }
+body.classic-mode #project-modal .chips li.personal { background: var(--accent); color: var(--on-accent); }
 body.classic-mode #project-modal .pm-shots img { border: var(--border); border-radius: var(--radius-sm); background: var(--sky); }
 body.classic-mode #project-modal .pm-desc { color: var(--text-muted); font-size: 16px; }
 body.classic-mode #project-modal .pm-desc h4 { color: var(--text); font-family: var(--font-display); }
@@ -1063,3 +1088,7 @@ body.classic-mode #project-modal .pm-store:active { transform: translateY(4px); 
 @media (prefers-reduced-motion: reduce) {
   body.classic-mode #project-modal .pm-dialog { animation: pm-fade 0.15s ease-out; }
 }
+
+/* "Personal project" chip in the in-game panel and the in-game popup */
+/* html prefix: must beat the day-theme chip rule (html[data-theme='day'] #panel .chips li) */
+html :is(#panel, #project-modal) .chips li.personal { background: var(--c-gold); color: #1a1423; }

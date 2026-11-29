@@ -83,7 +83,7 @@ function openProject(id) {
       <img class="pm-icon" src="${esc(p.image)}" alt="" width="72" height="72" />
       <div>
         <h2 id="pm-title">${esc(p.name)}</h2>
-        <ul class="chips">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <ul class="chips">${p.personal ? '<li class="personal">Personal project</li>' : ''}${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       </div>
     </header>
     <div class="pm-shots">${shots}</div>
@@ -166,7 +166,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Cover picture for each project: index of a landscape screenshot, or 'portrait' to set three
 // portrait screenshots side by side (games that only have portrait shots)
-const COVERS = { 'tactic-manager': 4, swatzzapz: 2, 'pop-clover': 'portrait', 'i-am-hero': 'portrait' };
+const COVERS = { 'tactic-manager': 4, swatzzapz: 2, 'pop-clover': 'portrait', 'i-am-hero': 'portrait', munchling: 'portrait' };
 
 function coverHtml(p) {
   const shots = DETAILS[p.id]?.screenshots || [];
@@ -190,7 +190,7 @@ function projectsHtml() {
   const islands = PROFILE.projects
     .map(
       (p, i) => `<li class="isl-slot${i === 0 ? ' featured' : ''}" style="--i:${i}">
-        <button type="button" class="island isl-${ISLAND_COLORS[i % ISLAND_COLORS.length]}" data-project="${esc(p.id)}" aria-label="${esc(p.name)}: open details">
+        <button type="button" class="island isl-${ISLAND_COLORS[i % ISLAND_COLORS.length]}" data-project="${esc(p.id)}" aria-label="${esc(p.name)}${p.personal ? ' (personal project)' : ''}: open details">
           <span class="isl-body">
             <span class="isl-top">${coverHtml(p)}</span>
             <span class="isl-cliff" aria-hidden="true"></span>
@@ -200,6 +200,7 @@ function projectsHtml() {
             <span class="isl-name">${esc(p.name)}</span>
           </span>
           <span class="isl-badge">${esc(p.tags[0])}</span>
+          ${p.personal ? '<span class="isl-personal">Personal project</span>' : ''}
         </button>
       </li>`,
     )
@@ -207,10 +208,10 @@ function projectsHtml() {
   const rows = PROFILE.projects
     .map(
       (p) => `<li>
-        <button type="button" class="proj-row" data-project="${esc(p.id)}" aria-label="${esc(p.name)}: open details">
+        <button type="button" class="proj-row" data-project="${esc(p.id)}" aria-label="${esc(p.name)}${p.personal ? ' (personal project)' : ''}: open details">
           <img src="${esc(p.image)}" alt="" width="56" height="56" loading="lazy" />
           <span class="proj-row-text">
-            <span class="proj-row-name">${esc(p.name)}</span>
+            <span class="proj-row-name">${esc(p.name)}${p.personal ? ' <span class="personal-badge">Personal project</span>' : ''}</span>
             <span class="proj-row-desc">${esc(p.desc)}</span>
           </span>
           <span class="proj-row-tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</span>
