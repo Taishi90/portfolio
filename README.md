@@ -1,7 +1,11 @@
-# Pixel Portfolio
+# Linh Nguyen · Game Portfolio
 
-A portfolio as a 2D pixel art game (Phaser 3 + Vite). Walk around a room and step up to objects to see
-**About · Projects · Skills · Contact**. On load, a short door-opening intro plays (click or press any key to skip). A **🎮 Game | 📄 Portfolio** switch (top-right, same place on both screens) toggles between the game and a classic web page, and there is a D-pad for phones.
+Live at **https://www.linhnguyen.cloud/**. Two ways to browse, switched with the **🎮 Game | 📄 Portfolio** switch (top-right):
+
+- **Game** (Phaser 3): a door-opening intro, then a room where you walk up to four objects to see **About · Projects · Skills · Contact** (D-pad on phones).
+- **Portfolio**: a "toy diorama" page — player card, projects as floating islands (or a list), a skills backpack and a mailbox for contact.
+
+Both follow the visitor's local time (light by day, dark at night; add `?sky=day` or `?sky=night` to the URL to force one).
 
 ## Run
 
@@ -19,7 +23,7 @@ Build for deployment: `npm run build` → the site is in `dist/` (relative paths
 1. Push the repo to GitHub (`git push`).
 2. One time only: on GitHub open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 3. Wait for the "Deploy to GitHub Pages" run in the **Actions** tab to finish (1–2 minutes).
-4. The site is live at **https://taishi90.github.io/portfolio/**. Every later push to `main` updates it automatically.
+4. The site is live at **https://www.linhnguyen.cloud/** (custom domain; the github.io address redirects there). Every later push to `main` updates it automatically.
 
 GitHub Pages is free for public repositories (a private repo needs a paid plan).
 

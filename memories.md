@@ -3,6 +3,67 @@
 > Read this file before starting new work. When you finish something worth remembering, append an entry at the end.
 > Template: `## YYYY-MM-DD — What was done` → **What**, **Decisions**, **Lessons / bugs hit**.
 
+## Current state — read first (updated 2026-11-29)
+
+> This section is the source of truth. The chronological log below is history; older entries (pixel-art room, gold/teal "classic page", Skip button, "10 games") are partly outdated — if they disagree with this section or the code, trust this section and the code.
+
+### Site & deploy
+- Live: https://www.linhnguyen.cloud/ (custom domain; https://taishi90.github.io/portfolio/ redirects there). Repo: github.com/Taishi90/portfolio (public).
+- GitHub Pages via `.github/workflows/deploy.yml` on every push to `main`; `vite.config.js` has `base: './'`.
+- The OWNER pushes with GitHub Desktop (the git CLI on this Mac has no GitHub credentials). Claude commits but NEVER pushes.
+- After the owner says "pushed": check the Actions run via `api.github.com` (`repos/Taishi90/portfolio/actions/runs`) and grep the live JS bundle on the domain for the new text.
+- Commit only files related to the change. `AGENTS.md` and `PORTFOLIO_RESTYLE.md` are the owner's untracked files — never commit them (the repo is public).
+
+### What the site is
+- Two modes, switched by the fixed "Game | Portfolio" switch (`#mode-switch`, in `index.html`):
+  - Game: Phaser room game with a door-opening intro (`IntroScene`, `RoomScene` in `src/scenes/`); `src/art.js` draws all art in code (casual mobile-game style). 4 objects open an in-game info panel (`#panel`).
+  - Portfolio: page `#classic` built in `src/ui.js` (`renderClassic()`), "toy diorama / claymorphism" style.
+- Day/night follows the viewer's local time (6:00–18:00 = day) via `isDaytime()` in `src/view.js`; test with `?sky=day` or `?sky=night`. It drives the intro sky, room window, portfolio theme (`<html data-theme="day|night">`), game UI and transition tiles.
+- Pixel-tile transition between modes (`switchMode()` in `ui.js`); returning to the game replays the intro.
+
+### Where content lives (the owner edits these, not code)
+- `src/content.js`:
+  - `PROFILE`: name "Linh Nguyen", role "Game Development Lead", `cv` link, `about` paragraphs, `projects` array, `contact`.
+  - `STATS`: first item = years, shown as the "Lv." badge; "Games released" = `projects.length`, currently 11 (the owner chose to keep 11 although About says 10 team titles).
+- `skill.md`: skill groups (`## Group` / `- skill`), read by both game and portfolio.
+- `src/projectDetails.js`: full description + 4 screenshots per project id (`DETAILS[id]`).
+- Assets: `public/assets/projects/<id>.webp` (192px icon) and `public/assets/projects/<id>/1.webp…4.webp` (720px tall).
+- Project fields: `id`, `name`, `desc`, `tags`, `link`, `image`, optional `personal: true` (shows a "Personal project" badge on the island, list row, popup and in-game panel). The first project is the featured island.
+
+### How to add a project (checklist)
+1. Get name, short desc, full desc, genre, icon and screenshots from the store page with `curl` (NOT Python urllib — no SSL certs on this Mac).
+2. Icon: `=s192-rw`; screenshots: `=h720-rw-v1` (lossy; without `-v1` Google may return a ~1 MB lossless file).
+3. Check portrait vs landscape with `file`; set `COVERS` in `src/ui.js` (`'portrait'` or a landscape shot index).
+4. Strip social links, support emails, terms and hashtags from descriptions; otherwise keep them verbatim.
+5. Add the entry to `src/content.js` and `src/projectDetails.js`.
+6. Verify map view, list view, popup with ←/→, and the in-game panel; then commit.
+
+### Settled decisions (do not re-ask)
+- Replies to the owner in Vietnamese; all code, comments, commit messages and on-site text in English.
+- Keep the game, intro and switch; the portfolio restyle applies to the portfolio page only.
+- No year / role / team size / platforms / "my part" / loot fields for projects (owner declined).
+- Only real projects: 10 team titles + Munchling (personal, the owner's own game). Tactic Manager stays featured.
+- "Overload" = Overload: Online Car Shooting; "I Am Hero" = I Am Hero: AFK Teamfight; the Suga Studio games are delisted and link to the AppMagic publisher page (`SUGA_STUDIO`).
+- Portfolio hero = player card (chibi avatar from the game, Lv. 10+, name, role, about, stats, View projects / Get CV / Contact). No room picture in the hero, no "LN" badge.
+- The optional "pop" sound (`#sound-toggle`) is OFF by default.
+
+### Portfolio design rules (from `PORTFOLIO_RESTYLE.md` + taste review)
+- Clay tokens on `:root` with a night override `html[data-theme='night']`: `--bg --card --text --line --mint --peach --sky --lilac --sand --wood --accent --focus --radius --radius-sm --border --shadow-clay`, `--font-display` (Baloo 2), `--font-body` (Nunito). Portfolio CSS uses tokens only (no hex/rgba).
+- Text contrast >= 4.5:1 day AND night; touch targets >= 44px; focus ring 3px `var(--focus)`; reduced-motion turns off bobbing/scale; no horizontal scroll at 375/768/1024/1440.
+- Project popup (`#project-modal`, `role="dialog"`, `aria-modal`) has a focus trap and returns focus to the opener.
+- In-game UI (panel / hint / D-pad) keeps its own dark/light glass style; portfolio-only popup styles are under `body.classic-mode`.
+
+### Working method & gotchas
+- Small steps: build (`npx vite build`), check in the browser at 375/768/1024/1440 in day and night, then commit.
+- When slicing blocks out of `ui.js` with Python, search the end marker AFTER the start and assert the slice size (an empty slice once inserted text everywhere).
+- Day-theme rules such as `html[data-theme='day'] #panel .chips li` are strong; new rules for the game panel may need an `html` prefix to win.
+- A hidden browser pane freezes Phaser (`requestAnimationFrame`) and lazy images — not a site bug.
+- AppMagic "App Page History" needs login: never log in; use the Wayback Machine CDX API for delisted store pages.
+
+### Not yet verified / open ideas
+- Not verified: real phone touch, hearing the pop sound, the OS reduced-motion setting, Safari/Firefox, screen readers, clipboard on iOS.
+- Ideas offered but not done: make Munchling the featured island; `artImage('room')` exists but is unused.
+
 ## Project overview (update when the structure changes)
 
 - Portfolio as a 2D pixel art game: **Phaser 3 + Vite**, plain JavaScript (no TypeScript, no framework).
