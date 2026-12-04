@@ -473,12 +473,14 @@ function setMode(mode, sectionId) {
     if (sectionId) {
       document.getElementById(sectionId)?.scrollIntoView();
     } else {
-      history.replaceState(null, '', '#classic');
+      // the portfolio is the start page: a clean address (keeps ?sky=… for testing)
+      history.replaceState(null, '', location.pathname + location.search);
       window.scrollTo(0, 0);
     }
   } else {
     game.loop.wake();
-    history.replaceState(null, '', location.pathname);
+    history.replaceState(null, '', location.pathname + location.search + '#game');
+    fitGame();
     // Coming back to the game always replays the door-opening intro from the start.
     hidePanel();
     for (const dir in touch) touch[dir] = false;
@@ -488,6 +490,13 @@ function setMode(mode, sectionId) {
     // the house is drawn right away (under the transition tiles), its animation waits for startIntro()
     game.scene.start('Intro', { hold: true });
   }
+}
+
+// The game view was hidden (Phaser measured a 0×0 container): re-measure it.
+// refresh() alone reuses the stale size, so measure first.
+function fitGame() {
+  game.scale.getParentBounds();
+  game.scale.refresh();
 }
 
 function startIntro() {
@@ -585,10 +594,26 @@ export function initUI(phaserGame) {
   }
   initDpad();
 
-  // Open the classic page directly via .../#classic or a specific section such as #projects
+  // Start page: the Portfolio (also for old .../#classic links and section links such as #projects).
+  // .../#game opens the game with its door intro instead.
   const hash = location.hash.slice(1);
-  if (hash === 'classic' || SECTIONS.some((s) => s.id === hash)) {
+  if (hash === 'game') {
+    $('classic').hidden = true;
+    $('game-view').hidden = false;
+    document.body.classList.remove('classic-mode');
+    updateSwitch('game');
+    fitGame();
+    game.events.once('ready', fitGame);
+  } else {
+    const section = SECTIONS.some((s) => s.id === hash) ? hash : null;
+    setMode('classic', section);
+    // the browser resets the scroll while the page is still loading: scroll to the section again once loaded
+    if (section) {
+      const go = () => setTimeout(() => document.getElementById(section)?.scrollIntoView());
+      if (document.readyState === 'complete') go();
+      else window.addEventListener('load', go, { once: true });
+    }
     // Phaser starts its loop right AFTER the 'ready' event, so wait one tick before putting it to sleep
-    game.events.once('ready', () => setTimeout(() => setMode('classic', hash === 'classic' ? null : hash)));
+    game.events.once('ready', () => setTimeout(() => currentMode() === 'classic' && game.loop.sleep()));
   }
 }

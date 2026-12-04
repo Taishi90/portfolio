@@ -20,6 +20,7 @@
   - Portfolio: page `#classic` built in `src/ui.js` (`renderClassic()`), "toy diorama / claymorphism" style.
 - Day/night follows the viewer's local time (6:00–18:00 = day) via `isDaytime()` in `src/view.js`; test with `?sky=day` or `?sky=night`. It drives the intro sky, room window, portfolio theme (`<html data-theme="day|night">`), game UI and transition tiles.
 - Pixel-tile transition between modes (`switchMode()` in `ui.js`); returning to the game replays the intro.
+- **Start page = Portfolio** (since 2026-12-04). `/#game` opens the game directly; old `#classic` and section links (`#projects`…) open the Portfolio. The address bar shows `#game` in the game and a clean URL in the Portfolio.
 
 ### Where content lives (the owner edits these, not code)
 - `src/content.js`:
@@ -285,3 +286,8 @@
 **Personal label** — "Personal project" shows in all 4 render paths: island (gold pill top-left, `.isl-personal`; genre badge stays top-right), list row (`.personal-badge`), portfolio popup chip (`li.personal`), in-game panel card (content.js SECTIONS) + in-game popup (`html :is(#panel, #project-modal) .chips li.personal` — the `html` prefix is needed to beat the day-theme chip rule). aria-labels say "(personal project)".
 **Side effect** — STATS "Games released" = projects.length → now **11**, while About still says "With my teams, I've shipped 10 titles" (both true). User decided (2026-11-29): keep 11 (personal games count).
 **Note** — the user edited About themselves on 2026-11-20 (removed "of around 7 people"); keep it.
+
+## 2026-12-04 — Portfolio is the start page
+
+**What** — Visiting the site now opens the Portfolio (was: the game). `index.html` starts in classic mode (`body.classic-mode`, `#game-view hidden`, switch on Portfolio) so there is no game flash. `initUI()`: `#game` → game view + intro; anything else → `setMode('classic', section)`; the Phaser loop is put to sleep after 'ready'. `setMode()` writes `#game` / a clean URL (keeps `?sky=`) with `history.replaceState`.
+**Gotcha** — Phaser boots inside the hidden `#game-view` and measures a 0×0 parent. `game.scale.refresh()` alone does NOT re-measure (it reuses `parentSize`), so `fitGame()` calls `game.scale.getParentBounds()` first; used on every switch to the game and on a direct `#game` load (now + on 'ready'). Section links: the browser resets the scroll while loading, so `initUI` scrolls to the section again after `load`.

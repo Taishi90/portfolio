@@ -2,8 +2,8 @@
 
 Live at **https://www.linhnguyen.cloud/**. Two ways to browse, switched with the **🎮 Game | 📄 Portfolio** switch (top-right):
 
-- **Game** (Phaser 3): a door-opening intro, then a room where you walk up to four objects to see **About · Projects · Skills · Contact** (D-pad on phones).
-- **Portfolio**: a "toy diorama" page — player card, projects as floating islands (or a list), a skills backpack and a mailbox for contact.
+- **Game** (Phaser 3, direct link `/#game`): a door-opening intro, then a room where you walk up to four objects to see **About · Projects · Skills · Contact** (D-pad on phones).
+- **Portfolio** (the start page): a "toy diorama" page — player card, projects as floating islands (or a list), a skills backpack and a mailbox for contact.
 
 Both follow the visitor's local time (light by day, dark at night; add `?sky=day` or `?sky=night` to the URL to force one).
 

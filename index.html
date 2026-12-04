@@ -9,8 +9,9 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
-  <body class="intro">
-    <div id="game-view">
+  <!-- The Portfolio is the start page; the game opens with the switch or the #game link -->
+  <body class="intro classic-mode">
+    <div id="game-view" hidden>
       <div id="game"></div>
 
       <p id="hint">Use the arrow keys / WASD to walk up to the objects</p>
@@ -29,13 +30,13 @@
       </div>
     </div>
 
-    <main id="classic" hidden></main>
+    <main id="classic"></main>
 
     <!-- Game | Portfolio switch: fixed, same place on both screens -->
-    <div id="mode-switch" role="group" aria-label="View mode" data-mode="game">
+    <div id="mode-switch" role="group" aria-label="View mode" data-mode="classic">
       <span class="thumb" aria-hidden="true"></span>
-      <button type="button" data-mode="game" aria-pressed="true"><span aria-hidden="true">🎮</span> Game</button>
-      <button type="button" data-mode="classic" aria-pressed="false"><span aria-hidden="true">📄</span> Portfolio</button>
+      <button type="button" data-mode="game" aria-pressed="false"><span aria-hidden="true">🎮</span> Game</button>
+      <button type="button" data-mode="classic" aria-pressed="true"><span aria-hidden="true">📄</span> Portfolio</button>
     </div>
     <!-- Project details (opened by clicking a project block, on the portfolio page or in the game) -->
     <div id="project-modal" hidden>
