@@ -291,3 +291,8 @@
 
 **What** — Visiting the site now opens the Portfolio (was: the game). `index.html` starts in classic mode (`body.classic-mode`, `#game-view hidden`, switch on Portfolio) so there is no game flash. `initUI()`: `#game` → game view + intro; anything else → `setMode('classic', section)`; the Phaser loop is put to sleep after 'ready'. `setMode()` writes `#game` / a clean URL (keeps `?sky=`) with `history.replaceState`.
 **Gotcha** — Phaser boots inside the hidden `#game-view` and measures a 0×0 parent. `game.scale.refresh()` alone does NOT re-measure (it reuses `parentSize`), so `fitGame()` calls `game.scale.getParentBounds()` first; used on every switch to the game and on a direct `#game` load (now + on 'ready'). Section links: the browser resets the scroll while loading, so `initUI` scrolls to the section again after `load`.
+
+## 2026-12-12 — Privacy policy page for the owner's games
+
+**What** — `public/privacy/index.html` (static, copied as is by Vite) → live at https://www.linhnguyen.cloud/privacy/ once pushed. One developer-wide policy ("Games covered" table; first game: Element Match). Source of truth is `Art/Store/privacy-policy.md` in the element-match repo; the HTML was generated from it with a small md→html script, so edit the markdown there and regenerate rather than hand-editing the HTML.
+**Decisions** — Not linked from the portfolio page (Play Console only needs the URL). Plain light page, no site CSS/JS.
