@@ -3,7 +3,7 @@
 > Read this file before starting new work. When you finish something worth remembering, append an entry at the end.
 > Template: `## YYYY-MM-DD — What was done` → **What**, **Decisions**, **Lessons / bugs hit**.
 
-## Current state — read first (updated 2026-11-29)
+## Current state — read first (updated 2026-12-14)
 
 > This section is the source of truth. The chronological log below is history; older entries (pixel-art room, gold/teal "classic page", Skip button, "10 games") are partly outdated — if they disagree with this section or the code, trust this section and the code.
 
@@ -25,7 +25,7 @@
 ### Where content lives (the owner edits these, not code)
 - `src/content.js`:
   - `PROFILE`: name "Linh Nguyen", role "Game Development Lead", `cv` link, `about` paragraphs, `projects` array, `contact`.
-  - `STATS`: first item = years, shown as the "Lv." badge; "Games released" = `projects.length`, currently 11 (the owner chose to keep 11 although About says 10 team titles).
+  - `STATS`: first item = years, shown as the "Lv." badge; then "Studio games" (projects without `personal`, 10) and "Personal games" (`personal: true`, 2), both computed from the data; then Unity.
 - `skill.md`: skill groups (`## Group` / `- skill`), read by both game and portfolio.
 - `src/projectDetails.js`: full description + 4 screenshots per project id (`DETAILS[id]`).
 - Assets: `public/assets/projects/<id>.webp` (192px icon) and `public/assets/projects/<id>/1.webp…4.webp` (720px tall).
@@ -43,7 +43,7 @@
 - Replies to the owner in Vietnamese; all code, comments, commit messages and on-site text in English.
 - Keep the game, intro and switch; the portfolio restyle applies to the portfolio page only.
 - No year / role / team size / platforms / "my part" / loot fields for projects (owner declined).
-- Only real projects: 10 team titles + Munchling (personal, the owner's own game). Tactic Manager stays featured.
+- Only real projects: 10 team titles + 2 personal games (Munchling, Element Match — the owner's own, at the end of the list). Tactic Manager stays featured.
 - "Overload" = Overload: Online Car Shooting; "I Am Hero" = I Am Hero: AFK Teamfight; the Suga Studio games are delisted and link to the AppMagic publisher page (`SUGA_STUDIO`).
 - Portfolio hero = player card (chibi avatar from the game, Lv. 10+, name, role, about, stats, View projects / Get CV / Contact). No room picture in the hero, no "LN" badge.
 - The optional "pop" sound (`#sound-toggle`) is OFF by default.
@@ -296,3 +296,10 @@
 
 **What** — `public/privacy/index.html` (static, copied as is by Vite) → live at https://www.linhnguyen.cloud/privacy/ once pushed. One developer-wide policy ("Games covered" table; first game: Element Match). Source of truth is `Art/Store/privacy-policy.md` in the element-match repo; the HTML was generated from it with a small md→html script, so edit the markdown there and regenerate rather than hand-editing the HTML.
 **Decisions** — Not linked from the portfolio page (Play Console only needs the URL). Plain light page, no site CSS/JS.
+
+## 2026-12-14 — Element Match (personal) + studio/personal stats
+
+**What** — Added "Element Match - Magic Match 3" (Google Play `com.taishi.elementmatch`, the owner's own game) at the END of `projects`, same wiring as Munchling: `personal: true`, tags `['Puzzle', 'Match 3']`, short + full store description verbatim (nothing to strip; the free-to-play/ads line is kept like Munchling), icon `=s192-rw` + 4 of the 6 portrait screenshots (405×720, `=h720-rw-v1`) → `COVERS['element-match'] = 'portrait'`.
+**Stats** — the user asked to split "Games released" (was 11): hero badges are now 10 Studio games · 2 Personal games · Unity (counts computed in `STATS`). Mobile `.stats` gap 24 → 12px because the 3 badges wrap to two rows at 375px.
+**Process** — first feature under the new CLAUDE.md rules: a Sonnet subagent did the data/assets/stat edits, Opus reviewed the diff and tested (375px night, popup, no console errors, no horizontal scroll).
+**Superseded** — the 2026-11-29 "keep 11 Games released" decision.

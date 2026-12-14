@@ -166,7 +166,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Cover picture for each project: index of a landscape screenshot, or 'portrait' to set three
 // portrait screenshots side by side (games that only have portrait shots)
-const COVERS = { 'tactic-manager': 4, swatzzapz: 2, 'pop-clover': 'portrait', 'i-am-hero': 'portrait', munchling: 'portrait' };
+const COVERS = { 'tactic-manager': 4, swatzzapz: 2, 'pop-clover': 'portrait', 'i-am-hero': 'portrait', munchling: 'portrait', 'element-match': 'portrait' };
 
 function coverHtml(p) {
   const shots = DETAILS[p.id]?.screenshots || [];

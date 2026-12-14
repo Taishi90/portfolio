@@ -110,6 +110,15 @@ export const PROFILE = {
       link: play('com.taishi.munchling'),
       image: icon('munchling'),
     },
+    {
+      id: 'element-match',
+      name: 'Element Match - Magic Match 3',
+      desc: 'Match elemental friends, mix their marks and set off dazzling magic reactions!',
+      tags: ['Puzzle', 'Match 3'],
+      personal: true,
+      link: play('com.taishi.elementmatch'),
+      image: icon('element-match'),
+    },
   ],
   contact: [
     { label: 'Email', value: 'linhnc2312@gmail.com', href: 'mailto:linhnc2312@gmail.com' },
@@ -120,7 +129,8 @@ export const PROFILE = {
 // Highlight numbers in the classic page hero
 export const STATS = [
   { value: '10+', label: 'Years in mobile games' },
-  { value: String(PROFILE.projects.length), label: 'Games released' },
+  { value: String(PROFILE.projects.filter((p) => !p.personal).length), label: 'Studio games' },
+  { value: String(PROFILE.projects.filter((p) => p.personal).length), label: 'Personal games' },
   { value: 'Unity', label: 'Main engine' },
 ];
 
