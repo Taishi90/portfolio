@@ -303,3 +303,4 @@
 **Stats** — the user asked to split "Games released" (was 11): hero badges are now 10 Studio games · 2 Personal games · Unity (counts computed in `STATS`). Mobile `.stats` gap 24 → 12px because the 3 badges wrap to two rows at 375px.
 **Process** — first feature under the new CLAUDE.md rules: a Sonnet subagent did the data/assets/stat edits, Opus reviewed the diff and tested (375px night, popup, no console errors, no horizontal scroll).
 **Superseded** — the 2026-11-29 "keep 11 Games released" decision.
+**Fix (2026-12-14)** — the first Element Match description was the "What's new" release note: on Google Play pages BOTH sections use `itemprop="description"`. The About text is the one in `<div data-g-id="description">` — always take that. Munchling was checked: it already has the About text.
