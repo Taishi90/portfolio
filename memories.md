@@ -304,3 +304,9 @@
 **Process** — first feature under the new CLAUDE.md rules: a Sonnet subagent did the data/assets/stat edits, Opus reviewed the diff and tested (375px night, popup, no console errors, no horizontal scroll).
 **Superseded** — the 2026-11-29 "keep 11 Games released" decision.
 **Fix (2026-12-14)** — the first Element Match description was the "What's new" release note: on Google Play pages BOTH sections use `itemprop="description"`. The About text is the one in `<div data-g-id="description">` — always take that. Munchling was checked: it already has the About text.
+
+## 2026-12-30 — Hang Tight in the privacy policy; terms and account deletion pages
+
+**What** — Added Hang Tight to `public/privacy/index.html` and two new static pages for it: `public/terms/index.html` (https://www.linhnguyen.cloud/terms/) and `public/delete-account/index.html` (https://www.linhnguyen.cloud/delete-account/), in the same plain style.
+**Decisions** — Element Match and Hang Tight handle data differently (Hang Tight has a cloud save, optional Google sign-in, banners and Google Analytics), so each statement now names its game; the facts about Element Match did not change. The policy's source is still `Art/Store/privacy-policy.md` in the element-match repo and was updated there too. The two new pages have no markdown source: edit the HTML.
+**Gotcha** — The Hang Tight game (Settings) opens `/privacy/` and `/terms/`, and Google Play needs `/delete-account/`: do not move these addresses. The deletion page promises an answer within 30 days.
